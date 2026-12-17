@@ -3,30 +3,29 @@ class Solution {
         int top=0;
         int but=matrix.length-1;
         int left=0;
-        int right=matrix[0].length-1;
-
+        int rig=matrix[0].length-1;
+        int k=0;
         List<Integer> ans=new ArrayList<>();
 
-        while(top<=but && left<=right){
-
-            for(int i=left;i<=right;i++){
+        while(top<=but && left<=rig){
+            for(int i=left;i<=rig;i++){
                 ans.add(matrix[top][i]);
             }
             top++;
 
             for(int i=top;i<=but;i++){
-                ans.add(matrix[i][right]);
+                ans.add(matrix[i][rig]);
             }
-            right--;
+            rig--;
 
             if(top<=but){
-                for(int i=right;i>=left;i--){
+                for(int i=rig;i>=left;i--){
                     ans.add(matrix[but][i]);
                 }
                 but--;
             }
 
-            if(left<=right){
+            if(left<=rig){
                 for(int i=but;i>=top;i--){
                     ans.add(matrix[i][left]);
                 }
